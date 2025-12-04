@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>School Result Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      padding: 20px;
+    }
+    h1 { text-align: center; color: #333; }
+    .container { max-width: 600px; margin: auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    input, button { width: 100%; padding: 10px; margin: 5px 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    table, th, td { border: 1px solid #aaa; }
+    th, td { padding: 10px; text-align: center; }
+    .result { background: #e0ffe0; padding: 10px; margin-top: 10px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+
+<h1>School Result Generator</h1>
+<div class="container">
+  <h2>Enter Student Details</h2>
+  <input type="text" id="name" placeholder="Student Name">
+  <input type="text" id="class" placeholder="Class">
+  <input type="text" id="roll" placeholder="Roll Number">
+  <input type="number" id="math" placeholder="Math Marks">
+  <input type="number" id="science" placeholder="Science Marks">
+  <input type="number" id="english" placeholder="English Marks">
+  <button onclick="generateResult()">Generate Result</button>
+
+  <div id="result" class="result" style="display:none;"></div>
+</div>
+
+<script>
+function generateResult() {
+  let name = document.getElementById('name').value;
+  let cls = document.getElementById('class').value;
+  let roll = document.getElementById('roll').value;
+  let math = parseInt(document.getElementById('math').value);
+  let science = parseInt(document.getElementById('science').value);
+  let english = parseInt(document.getElementById('english').value);
+
+  if(!name || !cls || !roll || isNaN(math) || isNaN(science) || isNaN(english)) {
+    alert("Please fill all fields correctly!");
+    return;
+  }
+
+  let total = math + science + english;
+  let percentage = (total / 300 * 100).toFixed(2);
+  let grade = percentage >= 90 ? "A+" : percentage >= 80 ? "A" : percentage >= 70 ? "B+" : percentage >= 60 ? "B" : "C";
+  let passFail = math < 33 || science < 33 || english < 33 ? "Fail" : "Pass";
+
+  document.getElementById('result').style.display = "block";
+  document.getElementById('result').innerHTML = `
+    <h3>Result for ${name}</h3>
+    <table>
+      <tr><th>Class</th><td>${cls}</td></tr>
+      <tr><th>Roll No</th><td>${roll}</td></tr>
+      <tr><th>Math</th><td>${math}</td></tr>
+      <tr><th>Science</th><td>${science}</td></tr>
+      <tr><th>English</th><td>${english}</td></tr>
+      <tr><th>Total Marks</th><td>${total}</td></tr>
+      <tr><th>Percentage</th><td>${percentage}%</td></tr>
+      <tr><th>Grade</th><td>${grade}</td></tr>
+      <tr><th>Status</th><td>${passFail}</td></tr>
+    </table>
+  `;
+}
+</script>
+
+</body>
+</html>
